@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veyl Reach — A Star-Charting Expedition</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-title">VEYL REACH<small>STAR-CHARTING EXPEDITION</small></div>
+    <div class="gauge">
+      <div class="gauge-label" id="fuel-text">FUEL 100%</div>
+      <div class="gauge-track"><div class="gauge-fill" id="fuel-bar" style="width:100%"></div></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-label" id="hull-text">HULL 100%</div>
+      <div class="gauge-track"><div class="gauge-fill" id="hull-bar" style="width:100%"></div></div>
+    </div>
+    <div class="hud-stat" id="cargo-text">He-3 0 · Xeno 0 · Relic 0</div>
+    <div class="hud-stat" id="worlds-text">WORLDS 0/6</div>
+    <div class="hud-stat" id="score-text">SCORE 0</div>
+    <div class="hud-stat" id="clock-text">00:00</div>
+    <div class="hud-spacer"></div>
+    <div id="dock-badge" class="hidden">DOCKED — REFUELLING</div>
+  </div>
+
+  <div id="log-panel">
+    <h2>DISCOVERY LOG</h2>
+    <ul id="log-list"></ul>
+  </div>
+
+  <div id="scan-wrap" class="hidden">
+    <div id="scan-label">SCANNING…</div>
+    <div id="scan-track"><div id="scan-bar"></div></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="bottom-bar">
+    <div id="target-label">TARGET —</div>
+    <button id="target-button" type="button">TARGET NEAREST (T)</button>
+    <button id="scan-button" type="button">SCAN (E)</button>
+    <button id="mute-button" class="secondary" type="button">SOUND ON</button>
+    <div class="hud-spacer"></div>
+    <div class="controls"><b>W / ↑</b> thrust &nbsp; <b>A D / ← →</b> steer &nbsp; <b>E</b> scan &nbsp; <b>T</b> target &nbsp; <b>Click</b> a world to target it &nbsp; <b>M</b> mute</div>
+  </div>
+
+  <div id="briefing" class="overlay">
+    <div class="card">
+      <h1>VEYL REACH</h1>
+      <h2>A STAR-CHARTING EXPEDITION</h2>
+      <p>You are the survey pilot of the skiff <b>Kestrel</b>, launched from Wayfarer Station into the Veyl Reach — six uncharted worlds, one ringed giant, and a belt of tumbling rock between them.</p>
+      <p>Your mission: <b>chart all six worlds</b>. Fly close, hold steady, and scan. Each survey banks <b>Helium-3</b>, <b>Xenocrystals</b> and the occasional <b>Relic</b> into your hold — and every find is written into the discovery log.</p>
+      <ul>
+        <li><b>Fuel is limited.</b> Thrust burns it; the station refuels you. Plan your route — the far worlds cost more to reach.</li>
+        <li><b>Gravity is real.</b> The star Veyl pulls hard; planets tug. Drift is free, braking is not.</li>
+        <li><b>Rocks hurt.</b> The Shattered Belt and hard landings damage your hull.</li>
+      </ul>
+      <button id="start-button" class="big-button" type="button">LAUNCH THE KESTREL</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="card">
+      <h1 id="end-title">EXPEDITION COMPLETE</h1>
+      <h2>THE KESTREL'S LOG</h2>
+      <p id="end-story"></p>
+      <div class="end-lines">
+        <div><span>WORLDS</span><span id="end-worlds"></span></div>
+        <div><span>CARGO</span><span id="end-cargo"></span></div>
+        <div><span>RESULT</span><span id="end-score"></span></div>
+      </div>
+      <button id="restart-button" class="big-button" type="button">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
